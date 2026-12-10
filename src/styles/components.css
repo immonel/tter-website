@@ -60,6 +60,10 @@
 /* ---------- Hero ---------- */
 .tt-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-12); align-items: center; padding-block: var(--space-12); }
 .tt-hero__copy { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; }
+.tt-hero__grid { grid-template-areas: "title jar" "copy jar"; grid-template-rows: auto 1fr; row-gap: var(--space-6); align-items: start; }
+.tt-hero__title { grid-area: title; align-self: end; }
+.tt-hero__copy { grid-area: copy; }
+.tt .tt-hero__jar { grid-area: jar; align-self: center; }
 .tt .tt-hero__jar { width: 100%; max-width: 340px; justify-self: center; transform: rotate(3deg); overflow: visible; }
 .tt-fill-cream { fill: var(--cream); }
 .tt-fill-ink { fill: var(--ink); }
@@ -150,8 +154,10 @@
   .tt-header { grid-template-columns: minmax(0, 1fr) auto; }
   .tt .tt-menu { display: grid; }
   .tt-brand img { height: 46px; }
-  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-6) var(--space-8); }
-  .tt .tt-hero__jar { max-width: 200px; }
+  .tt-hero__grid { padding-block: var(--space-6) var(--space-8); }
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr) 180px; grid-template-areas: "title jar" "copy copy"; column-gap: var(--space-6); row-gap: var(--space-6); align-items: center; }
+  .tt .tt-hero__jar { max-width: 180px; justify-self: end; }
+  .tt-hero__title { align-self: center; }
   .tt-panel { padding: var(--space-6); border-radius: var(--radius-md); }
   .tt-table thead { display: none; }
   .tt-table, .tt-table tbody, .tt-table tr, .tt-table td { display: block; width: 100%; }
@@ -160,4 +166,10 @@
   .tt-table td:last-child { text-align: left; margin-top: var(--space-1); }
   .tt-footer__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-bottom: var(--space-6); }
   .tt-footer .tt-footer__mail { font-size: 28px; }
+}
+
+/* phones: the jar drops under the title, centred */
+@media (max-width: 520px) {
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; }
+  .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
 }

@@ -4,7 +4,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body.tt { min-height: 100vh; }
 
-/* ---------- Home hero: title, jar, text. On phones the jar sits right under the title. ---------- */
+/* ---------- Home hero: title, jar, text. Tablets keep the jar at the right of the title; on phones it drops under the title. ---------- */
 .tt-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-areas: "title jar" "copy jar"; grid-template-rows: auto 1fr; row-gap: var(--space-6); align-items: start; }
 .tt-hero__title { grid-area: title; align-self: end; }
 .tt-hero__copy { grid-area: copy; }
@@ -56,9 +56,16 @@ body.tt { min-height: 100vh; }
   .tt-header { position: relative; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .tt .tt-menu { display: block; justify-self: stretch; }
   .tt-menu summary { position: absolute; top: var(--space-4); right: 0; }
-  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; row-gap: var(--space-6); }
-  .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr) 180px; grid-template-areas: "title jar" "copy copy"; column-gap: var(--space-6); row-gap: var(--space-6); align-items: center; }
+  .tt .tt-hero__jar { max-width: 180px; justify-self: end; }
+  .tt-hero__title { align-self: center; }
   .tt-hero__text > p:first-child, .tt-prose > p:first-child { font-size: 18px; line-height: 28px; }
   .doc { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .doc .tt-toc { display: none; }
+}
+
+/* phones: the jar drops under the title, centred */
+@media (max-width: 520px) {
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; }
+  .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
 }
