@@ -46,7 +46,9 @@ const OPEN_MEETINGS = 2;
             <div class="tt-hero__jar" set:html={jar} />
             <div class="tt-hero__copy">
               <div class="tt-prose tt-hero__text"><Content /></div>
-              <FormLinks lang={lang} keys={formKeys} id="lomakkeet" />
+              <FormLinks lang={lang} keys={formKeys} id="lomakkeet">
+                <a class="tt-btn" href={href(lang, 'apply')}>{t.nav.apply} <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+              </FormLinks>
             </div>
           </div>
         </div>

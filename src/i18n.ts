@@ -78,7 +78,8 @@ export const forms = {
 export type FormKey = keyof typeof forms;
 // Which forms each page offers. Text in the pages links to them with (#lomakkeet).
 export const pageForms: Partial<Record<PageKey, FormKey[]>> = {
-  home: ['continuous', 'round', 'payout'],
+  // Home does not link to the application forms directly: it sends applicants to the instructions page first.
+  home: ['payout'],
   apply: ['continuous', 'round'],
   payout: ['payout'],
 };

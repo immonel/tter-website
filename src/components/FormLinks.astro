@@ -6,6 +6,7 @@ const { lang, keys, id } = Astro.props;
 <div class="forms" id={id}>
   <h2 class="forms__title">{ui[lang].forms}</h2>
   <div class="tt-row">
+    <slot />
     {keys.map((k) => (
       <a class="tt-btn" href={forms[k].url} rel="noopener">
         {forms[k].label[lang]}
