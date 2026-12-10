@@ -72,7 +72,7 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 
 - **Squiggles**: many small, quiet squiggles in `squiggle`, spread evenly over the whole orange ground. Each is one to four very shallow, equal arcs with round ends — nearly straight, with a slight sway —, tilted 32–50° down to the right; lengths run from a short dash to a gentle S. They are never in rows or columns, but the gap between neighbours stays about the same everywhere. Under every squiggle lies a copy of itself in `squiggle-deep`, shifted 7px right and 9px down, for a little depth. Never white, long, tightly curled, sharp-cornered or bunched up in one part of the page.
 - **Honey jar**: the fund as a jar of honey with the TTER logo as its label, after the embroidered TTER patch. Drawn by hand, not machined: soft bowed sides, corners that don't match, a lid slightly askew, a dark line that swells and thins. Warm and familiar — never ruler-straight or perfectly round, never jagged. Once per page at most, on the home page. Never distort the logo.
-- The squiggle under page titles is a separator, not decoration: six equal arcs in one even 6px weight with round ends, always the same shape and size.
+- The squiggle under page titles is a separator, not decoration: six equal arcs in `ink`, one even 6px weight with round ends, always the same shape and size.
 - No honeycomb. Motifs are flat: no gradients, outlines or shadows.
 
 ## Logo
