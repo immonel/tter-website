@@ -83,6 +83,7 @@ const OPEN_MEETINGS = 2;
             </nav>
           )}
           <div class="doc-main">
+            {entry?.data.notice && <p class="tt-notice">{entry.data.notice}</p>}
             {formKeys.length > 0 && <FormLinks lang={lang} keys={formKeys} id="lomakkeet" />}
             <div class="tt-prose"><Content /></div>
             {formKeys.length > 0 && <FormLinks lang={lang} keys={formKeys} />}

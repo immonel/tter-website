@@ -1,8 +1,7 @@
 ---
 title: "Hae avustusta"
+notice: "Tällä sivulla on tärkeitä ohjeita avustuksen hakemiseen. Lue koko sivu huolella läpi, ennen kuin alat täyttämään hakulomaketta!"
 ---
-
-**Tällä sivulla on tärkeitä ohjeita avustuksen hakemiseen. Lue koko sivu huolella läpi, ennen kuin alat täyttämään hakulomaketta!**
 
 Teekkaritoiminnan edistämisrahasto jakaa avustuksia kahdella tapaa: **jatkuvan haun** sekä **hakukierrosten** kautta. Avustusta haetaan nettilomakkeella, jonka voi täyttää milloin vain, mutta tarkista hakukierrosten eräpäivät ja päätösten aikataulujen yhteensopivuus projektisi aikataulun kanssa.
 

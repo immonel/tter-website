@@ -1,12 +1,9 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/figtree';
+import { fontCss } from '../fonts';
 import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
-import frauncesFont from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
-import figtreeFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { languages, ui, href, type Lang, type PageKey } from '../i18n';
@@ -40,13 +37,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <!-- The page is orange in every colour mode: tell the browser, so it never paints a dark blank frame while loading. -->
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ff9147" />
+    <!-- The typefaces: the same block on every page and in every deploy, kept in place across page changes (see src/fonts.ts). -->
+    <style is:inline data-astro-transition-persist="fonts" set:html={fontCss}></style>
     <title>{fullTitle}</title>
     <!-- The tab icon follows the browser's light or dark theme: dark logo on light tabs, pale logo on dark tabs. -->
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon-dark.svg`} media="(prefers-color-scheme: dark)" />
-    <!-- Fetch the two fonts straight away, so text is drawn in them from the first frame and nothing reflows. -->
-    <link rel="preload" as="font" type="font/woff2" href={frauncesFont} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={figtreeFont} crossorigin />
     <!-- Swaps pages in place instead of loading a new document, so there is no blank frame between pages. -->
     <ClientRouter />
     {current && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, current), Astro.site)} />)}

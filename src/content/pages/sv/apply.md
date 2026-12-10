@@ -1,8 +1,7 @@
 ---
 title: "Sök bidrag"
+notice: "Den här sidan innehåller viktiga instruktioner för att ansöka om bidrag. Läs hela sidan noga innan du börjar fylla i ansökningsformuläret!"
 ---
-
-**Den här sidan innehåller viktiga instruktioner för att ansöka om bidrag. Läs hela sidan noga innan du börjar fylla i ansökningsformuläret!**
 
 TTE-fonden delar ut bidrag på två sätt: via **fortlöpande ansökning** och**ansökningsrundor**. Bidrag ansöks med en nätblankett som kan fyllas i när som helst, men kontrollera datumen för ansökningsrundorna och beslutstidtabellen med beaktande av tidtabellen för ditt projekt.
 

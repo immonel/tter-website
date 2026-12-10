@@ -6,9 +6,6 @@ html { background: var(--orange); color-scheme: light; scroll-behavior: smooth; 
 body.tt { min-height: 100vh; }
 
 /* The sticky nav row (.tt-top) and the form buttons (.forms) are styled in components.css. */
-/* Nav labels never break onto a second line, even for the instant before the font has arrived. */
-.tt-nav { flex-wrap: nowrap; }
-.tt-nav a { white-space: nowrap; }
 
 
 /* ---------- Home hero: title, jar, text. Tablets keep the jar at the right of the title; on phones it sits above the title. ---------- */
@@ -40,6 +37,7 @@ body.tt { min-height: 100vh; }
 .tt-prose a { overflow-wrap: anywhere; }
 
 .doc-main { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.tt-notice { margin: 0; max-width: 34em; font-size: 20px; line-height: 31px; font-weight: 700; }
 
 /* ---------- Grants list ---------- */
 .list { display: flex; flex-direction: column; gap: var(--space-12); }
@@ -69,7 +67,7 @@ body.tt { min-height: 100vh; }
   .tt-hero__grid { grid-template-columns: minmax(0, 1fr) 180px; grid-template-areas: "title jar" "copy copy"; column-gap: var(--space-6); row-gap: var(--space-6); align-items: center; }
   .tt .tt-hero__jar { max-width: 180px; justify-self: end; }
   .tt-hero__title { align-self: center; }
-  .tt-hero__text > p:first-child, .tt-prose > p:first-child { font-size: 18px; line-height: 28px; }
+  .tt-hero__text > p:first-child, .tt-prose > p:first-child, .tt-notice { font-size: 18px; line-height: 28px; }
   .doc { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .doc .tt-toc { display: none; }
 }

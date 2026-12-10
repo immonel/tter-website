@@ -25,9 +25,11 @@ def amount(a):
     whole, _, dec = t.partition(",")
     return re.sub(r"(?<=\d)(?=(\d{3})+$)", "\u00a0", whole) + "," + (dec + "00")[:2]
 
-def write(lang, key, title, body):
+def write(lang, key, title, body, notice=None):
     d = os.path.join(ROOT, "src", "content", "pages", lang); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, key + ".md"), "w", encoding="utf-8").write("---\ntitle: %s\n---\n\n%s" % (json.dumps(title, ensure_ascii=False), tidy(body)))
+    head = "title: %s\n" % json.dumps(title, ensure_ascii=False)
+    if notice: head += "notice: %s\n" % json.dumps(tidy(notice).strip(), ensure_ascii=False)
+    open(os.path.join(d, key + ".md"), "w", encoding="utf-8").write("---\n%s---\n\n%s" % (head, tidy(body)))
 
 def main(src):
     for lang in ("fi", "en", "sv"):
@@ -40,10 +42,10 @@ def main(src):
         for key in ("apply", "payout"):
             _, md, _ = page(os.path.join(src, "%s-%s.html" % (lang, key)))
             parts = re.split(r"(?m)^## (.+)$", md, maxsplit=1)
-            body = parts[2].strip()
-            if key == "apply":   # the opening notice is bold
-                first, _, rest = body.partition("\n\n"); body = "**" + first.strip() + "**\n\n" + rest
-            write(lang, key, parts[1].strip(), body)
+            body = parts[2].strip(); notice = None
+            if key == "apply":   # the opening notice is shown above the form buttons
+                notice, _, body = body.partition("\n\n")
+            write(lang, key, parts[1].strip(), body, notice)
     _, _, main_node = page(os.path.join(src, "fi-grants.html"))
     out = []
     for m in grants(main_node):

@@ -1,8 +1,7 @@
 ---
 title: "Apply for a grant"
+notice: "This page contains instructions for applying for a grant. Read the entire page carefully before you start filling out the application form!"
 ---
-
-**This page contains instructions for applying for a grant. Read the entire page carefully before you start filling out the application form!**
 
 The Fund for the Promotion of Teekkari Operations awards grants in two ways: through the continuous application process and during application rounds. Applications are submitted by completing an online form, which is available at any time. However, it is essential to ensure that the deadlines for applications rounds and the scheduling of decisions align with your project’s timeline.
 
