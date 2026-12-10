@@ -1,0 +1,3 @@
+The rounded container that holds every block of reading content: the ground colour made a touch lighter by the slightly translucent `sheet` veil, so text is easier to read and the squiggles stay faintly visible underneath.
+
+You provide the content. One sheet per section on the home page (stack them in `tt-sheets`, `space-6` apart); one sheet for the whole text column on a content page. Corners are `radius-lg` (`radius-md` on phones), padding `space-12`. Nothing inside a sheet gets a box of its own: no inner cards, no white or pale fills. Outlined controls are transparent. Only the header, the home hero and page titles sit directly on orange. Never nest sheets, never give one a border or shadow, never make it opaque white.

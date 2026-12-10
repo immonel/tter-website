@@ -1,4 +1,4 @@
-/* Design tokens — mirror of the TTER design system. Change values here to restyle the whole site. */
+/* Design tokens — generated from design-system/tokens.json. Change values here to restyle the whole site. */
 :root {
   /* color */
   --orange: #ff9147;
@@ -8,8 +8,9 @@
   --sheet: rgba(255, 161, 97, 0.7);
   --orange-shade: #e5772f;
   --ink: #2b2622;
-  --molasses: #963600;
-  --on-molasses: #ffe3cc;
+  --molasses: #b34300;
+  --molasses-deep: #963600;
+  --on-molasses: #fff3e6;
   --cream: #fff9f2;
   --honey: #ffb52e;
   --charcoal: #333333;

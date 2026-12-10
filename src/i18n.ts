@@ -58,7 +58,7 @@ export const ui = {
   },
 } as const;
 
-// The fund's forms. Names are the ones used on AYY's forms page (ayy.fi/fi/lomake).
+// The fund's forms. The two application forms are named as on AYY's forms page (ayy.fi/fi/lomake).
 export const forms = {
   continuous: {
     url: 'https://opnform.com/forms/jatkuva-haku-the-continuous-application-period-h00hig',
@@ -70,7 +70,9 @@ export const forms = {
   },
   payout: {
     url: 'https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7',
-    label: { fi: 'Nostettavan avustuksen tiedot', en: 'Details of the grant to be withdrawn', sv: 'Uppgifter om bidrag som ska lyftas' },
+    // The form you fill in after the project: it takes the final report and the payment details.
+    // (AYY's forms page calls it "Nostettavan avustuksen tiedot"; named here by what it is for.)
+    label: { fi: 'Loppuraportti ja avustuksen nosto', en: 'Final report and grant payout', sv: 'Slutrapport och lyft av bidrag' },
   },
 } as const;
 export type FormKey = keyof typeof forms;

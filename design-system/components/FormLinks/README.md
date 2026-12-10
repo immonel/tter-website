@@ -1,0 +1,3 @@
+The links to the fund's forms: a small label and one primary button per form, each going straight to that form.
+
+You provide which forms the page offers. Home shows all three; the apply page shows the two application forms and the payout page the report form, each at the top and again at the end of the text. A sentence in the text that mentions a form links to this block (`#lomakkeet`), never to a general forms page. The two application forms keep the names AYY uses (“Jatkuva haku”, “Hakukierros”); the form filled in after the project is named by what it is for: “Loppuraportti ja avustuksen nosto” / “Final report and grant payout” / “Slutrapport och lyft av bidrag”.

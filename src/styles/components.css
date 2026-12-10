@@ -39,7 +39,7 @@
 /* ---------- Button ---------- */
 .tt-btn, .tt a.tt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 52px; padding: 0 var(--space-6); border: 2px solid var(--molasses); border-radius: var(--radius-pill); background: var(--molasses); color: var(--on-molasses); font: 700 17px/1 var(--font-sans); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap; }
 .tt-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-.tt-btn--ghost, .tt a.tt-btn--ghost { background: var(--orange); color: var(--ink); }
+.tt-btn--ghost, .tt a.tt-btn--ghost { background: var(--orange); border-color: var(--molasses-deep); color: var(--ink); }
 .tt-btn--sm, .tt a.tt-btn--sm { height: 42px; padding: 0 var(--space-4); font-size: 15px; }
 .tt-btn svg { width: 18px; height: 18px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .tt-btn { transition: none; } .tt-btn:hover { transform: none; } }
@@ -51,11 +51,21 @@
 .tt-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
 .tt-nav a { color: var(--ink); font: 600 20px/30px var(--font-display); font-variation-settings: "SOFT" 100; text-decoration: none; padding-block: var(--space-1); }
 .tt-nav a:hover, .tt-nav a[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 7px; }
-.tt-lang { display: inline-flex; justify-self: end; padding: 3px; background: var(--orange); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--molasses); }
+.tt-lang { display: inline-flex; justify-self: end; padding: 3px; background: var(--orange); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--molasses-deep); }
 .tt-lang a { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--radius-pill); color: var(--ink); font-size: 13px; line-height: 1; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
 .tt-lang a[aria-current="true"] { background: var(--molasses); color: var(--on-molasses); }
 .tt .tt-menu { display: none; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .tt .tt-menu svg { width: 28px; height: 28px; }
+
+/* ---------- Sticky top: the nav row stays put while the page scrolls ---------- */
+:root { --top-height: 88px; }
+.tt-top { position: sticky; top: 0; z-index: 20; background: var(--orange); }
+.tt-top .tt-header { padding-block: var(--space-3); }
+.tt-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--space-4); background: linear-gradient(var(--orange), transparent); pointer-events: none; }
+
+/* ---------- FormLinks: the forms are always buttons ---------- */
+.forms { display: flex; flex-direction: column; gap: var(--space-3); scroll-margin-top: calc(var(--top-height) + var(--space-4)); }
+.forms__title { margin: 0; font: 700 14px/20px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* ---------- Hero ---------- */
 .tt-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-12); align-items: center; padding-block: var(--space-12); }
@@ -119,7 +129,7 @@
 .tt-prose ul li { position: relative; padding-left: var(--space-6); }
 .tt-prose ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 9px; height: 9px; border-radius: var(--radius-pill); background: var(--molasses); }
 .tt-prose ul li.sub { margin-left: var(--space-6); }
-.tt-prose ul li.sub::before { background: none; box-shadow: inset 0 0 0 2px var(--molasses); }
+.tt-prose ul li.sub::before { background: none; box-shadow: inset 0 0 0 2px var(--molasses-deep); }
 .tt-prose ul.tt-no li::before { content: "×"; top: 0; left: 0; width: auto; height: auto; background: none; font-weight: 800; font-size: 21px; color: var(--ink); }
 
 /* ---------- TOC ---------- */
@@ -140,6 +150,7 @@
 
 /* ---------- narrow ---------- */
 @media (max-width: 760px) {
+  :root { --top-height: 72px; }
   .tt-wrap { padding-inline: var(--space-4); }
   .tt-section { padding-block: var(--space-12); }
   .tt-sheet { padding: var(--space-6) var(--space-4); border-radius: var(--radius-md); }
@@ -168,8 +179,8 @@
   .tt-footer .tt-footer__mail { font-size: 28px; }
 }
 
-/* phones: the jar drops under the title, centred */
+/* phones: the jar sits above the title, centred */
 @media (max-width: 520px) {
-  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; }
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "jar" "title" "copy"; }
   .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
 }

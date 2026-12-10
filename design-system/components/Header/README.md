@@ -1,0 +1,5 @@
+One row that stays at the top of the window while the page scrolls (`tt-top`): the logo at left, the destinations centred in the display serif at 20px, the language switcher at right. It is the ground colour with a short fade beneath it, so it reads as part of the page, not a bar; no border or shadow. Squiggles do not show inside it. In-page jumps stop below it.
+
+You provide the language (`fi`, `en`, `sv`) and the current page. The current page gets a straight 2px underline (`aria-current="page"`), as do hovered links. The logo links home and so does the first item. The language switcher (`tt-lang`) marks the active language with `aria-current="true"` and links to the same page in the other language. Below 760px the links and switcher collapse behind a menu icon: three lines in `ink`, no border or fill, in a 44px target, labelled “Valikko” for screen readers.
+
+Nav labels — FI: Etusivu, Hae avustusta, Avustuksen nostaminen, Myönnetyt avustukset, Tietoa rahastosta. EN: Home, Apply for a grant, Receiving the grant, Granted grants, About the fund. SV: Hem, Sök bidrag, Att lyfta bidrag, Beviljade bidrag, Om fonden.
