@@ -1,0 +1,106 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import GrantTable from '../components/GrantTable.astro';
+import jar from '../assets/honey-jar.svg?raw';
+import meetings from '../data/grants.json';
+import { languages, pageKeys, slugs, ui, href, defaultLang, type Lang, type PageKey } from '../i18n';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    pageKeys.map((key) => {
+      const parts = [lang === defaultLang ? '' : lang, slugs[key][lang]].filter(Boolean);
+      return { params: { path: parts.join('/') || undefined }, props: { lang, key } };
+    }),
+  );
+}
+
+interface Props { lang: Lang; key: PageKey }
+const { lang, key } = Astro.props;
+const t = ui[lang];
+
+// Every page except the grants list has a Markdown file: src/content/pages/<lang>/<key>.md
+const entry = key === 'grants' ? null : await getEntry('pages', `${lang}/${key}`);
+if (key !== 'grants' && !entry) throw new Error(`Missing content file src/content/pages/${lang}/${key}.md`);
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const sections = rendered?.headings.filter((h) => h.depth === 2) ?? [];
+const title = entry ? entry.data.title : t.nav.grants;
+
+const about = key === 'home' ? await getEntry('pages', `${lang}/about`) : null;
+const aboutSections = about ? (await render(about)).headings.filter((h) => h.depth === 2) : [];
+
+// How many of the newest meetings are shown open on the grants page; the rest are collapsed.
+const OPEN_MEETINGS = 2;
+---
+<Base lang={lang} current={key} title={title}>
+  {key === 'home' && Content && (
+    <>
+      <section class="tt-hero">
+        <div class="tt-wrap">
+          <div class="tt-hero__grid">
+            <h1 class="tt-display-xl tt-hero__title">{title}</h1>
+            <div class="tt-hero__jar" set:html={jar} />
+            <div class="tt-hero__copy">
+              <div class="tt-prose tt-hero__text"><Content /></div>
+              <div class="tt-row"><a class="tt-btn" href={href(lang, 'apply')}>{t.nav.apply} <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <main class="tt-sheets">
+        <section class="tt-wrap">
+          <div class="tt-sheet">
+            <h2 class="tt-heading-lg sec-title">{t.nav.grants}</h2>
+            <div class="tt-meeting"><h3 class="tt-heading-md">{t.meeting} {meetings[0].meeting}</h3></div>
+            <GrantTable lang={lang} grants={meetings[0].grants.slice(0, 6)} />
+            <p class="sec-more"><a class="tt-btn tt-btn--ghost" href={href(lang, 'grants')}>{t.nav.grants}</a></p>
+          </div>
+        </section>
+        <section class="tt-wrap">
+          <div class="tt-sheet">
+            <h2 class="tt-heading-lg sec-title">{about?.data.title}</h2>
+            <div class="about-links">
+              {aboutSections.map((h) => <a href={`${href(lang, 'about')}#${h.slug}`}>{h.text}</a>)}
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
+  )}
+
+  {key !== 'home' && (
+    <div class="tt-wrap">
+      <PageHead title={title} />
+      {Content && (
+        <main class={`tt-sheet doc${sections.length > 1 ? '' : ' doc--plain'}`}>
+          {sections.length > 1 && (
+            <nav class="tt-toc" aria-label={t.onThisPage}>
+              {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+            </nav>
+          )}
+          <div class="tt-prose"><Content /></div>
+        </main>
+      )}
+      {key === 'grants' && (
+        <main class="tt-sheet list">
+          {meetings.slice(0, OPEN_MEETINGS).map((m) => (
+            <section>
+              <div class="tt-meeting"><h2 class="tt-heading-md">{t.meeting} {m.meeting}</h2></div>
+              <GrantTable lang={lang} grants={m.grants} />
+            </section>
+          ))}
+          <section>
+            {meetings.slice(OPEN_MEETINGS).map((m) => (
+              <details class="tt-acc">
+                <summary>{t.meeting} {m.meeting}</summary>
+                <div class="tt-acc__table"><GrantTable lang={lang} grants={m.grants} /></div>
+              </details>
+            ))}
+          </section>
+        </main>
+      )}
+    </div>
+  )}
+</Base>

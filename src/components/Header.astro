@@ -1,0 +1,29 @@
+---
+import { languages, pageKeys, ui, href, type Lang, type PageKey } from '../i18n';
+import logo from '../assets/tter-logo.svg';
+interface Props { lang: Lang; current: PageKey | null }
+const { lang, current } = Astro.props;
+const t = ui[lang];
+---
+<header class="tt-header">
+  <a class="tt-brand" href={href(lang, 'home')} aria-label={`TTER, ${t.nav.home}`}><img src={logo.src} alt="" width="48" height="56" /></a>
+  <nav class="tt-nav" aria-label={t.mainNav}>
+    {pageKeys.map((key) => <a href={href(lang, key)} aria-current={key === current ? 'page' : undefined}>{t.nav[key]}</a>)}
+  </nav>
+  <nav class="tt-lang" aria-label={t.language}>
+    {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+  </nav>
+  <details class="tt-menu">
+    <summary aria-label={t.menu}>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+    </summary>
+    <div class="tt-menu__panel">
+      <nav aria-label={t.mainNav}>
+        {pageKeys.map((key) => <a href={href(lang, key)} aria-current={key === current ? 'page' : undefined}>{t.nav[key]}</a>)}
+      </nav>
+      <nav class="tt-lang" aria-label={t.language}>
+        {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+    </div>
+  </details>
+</header>

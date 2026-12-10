@@ -1,0 +1,66 @@
+// Languages, page addresses and the few interface words that are not part of the page content.
+
+export const languages = ['fi', 'en', 'sv'] as const;
+export type Lang = (typeof languages)[number];
+export const defaultLang: Lang = 'fi';
+
+export const pageKeys = ['home', 'apply', 'payout', 'grants', 'about'] as const;
+export type PageKey = (typeof pageKeys)[number];
+
+// Address of each page in each language. Finnish lives at the root, English under /en/, Swedish under /sv/.
+export const slugs: Record<PageKey, Record<Lang, string>> = {
+  home: { fi: '', en: '', sv: '' },
+  apply: { fi: 'hae-avustusta', en: 'apply-for-a-grant', sv: 'sok-bidrag' },
+  payout: { fi: 'avustuksen-nostaminen', en: 'receiving-the-grant', sv: 'att-lyfta-bidrag' },
+  grants: { fi: 'myonnetyt-avustukset', en: 'awarded-grants', sv: 'beviljade-bidrag' },
+  about: { fi: 'tietoa-rahastosta', en: 'information-about-the-fund', sv: 'information-om-fonden' },
+};
+
+export const ui = {
+  fi: {
+    siteName: 'TTER',
+    nav: { home: 'Etusivu', apply: 'Hae avustusta', payout: 'Avustuksen nostaminen', grants: 'Myönnetyt avustukset', about: 'Tietoa rahastosta' },
+    menu: 'Valikko',
+    mainNav: 'Päävalikko',
+    language: 'Kieli',
+    onThisPage: 'Tällä sivulla',
+    meeting: 'Kokous',
+    table: { applicant: 'Avustuksen hakija', purpose: 'Avustettava kohde', amount: 'Avustussumma (€)' },
+    address: ['TTER / AYY', 'PL 69', '02151 Espoo'],
+    notFound: 'Sivua ei löytynyt',
+  },
+  en: {
+    siteName: 'TTE Fund',
+    nav: { home: 'Home', apply: 'Apply for a grant', payout: 'Receiving the grant', grants: 'Awarded grants', about: 'Information about the fund' },
+    menu: 'Menu',
+    mainNav: 'Main navigation',
+    language: 'Language',
+    onThisPage: 'On this page',
+    meeting: 'Meeting',
+    table: { applicant: 'Applicant', purpose: 'Purpose', amount: 'Grant (€)' },
+    address: ['TTE Fund / AYY', 'PL 69', '02151 Espoo'],
+    notFound: 'Page not found',
+  },
+  sv: {
+    siteName: 'TTER',
+    nav: { home: 'Hem', apply: 'Sök bidrag', payout: 'Att lyfta bidrag', grants: 'Beviljade bidrag', about: 'Information om fonden' },
+    menu: 'Meny',
+    mainNav: 'Huvudmeny',
+    language: 'Språk',
+    onThisPage: 'På den här sidan',
+    meeting: 'Möte',
+    table: { applicant: 'Sökande', purpose: 'Ändamål', amount: 'Bidrag (€)' },
+    address: ['TTER / AUS', 'PB 69', '02151 Esbo'],
+    notFound: 'Sidan hittades inte',
+  },
+} as const;
+
+export const email = 'tter@ayy.fi';
+
+/** Link to a page in a language, respecting the base path the site is served from. */
+export function href(lang: Lang, key: PageKey): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const prefix = lang === defaultLang ? '' : `/${lang}`;
+  const slug = slugs[key][lang];
+  return `${base}${prefix}/${slug ? slug + '/' : ''}`;
+}

@@ -1,0 +1,15 @@
+---
+import { ui, type Lang } from '../i18n';
+interface Grant { applicant: string; purpose: string; amount: string }
+interface Props { lang: Lang; grants: Grant[] }
+const { lang, grants } = Astro.props;
+const t = ui[lang].table;
+---
+<div class="tt-tablewrap">
+  <table class="tt-table">
+    <thead><tr><th scope="col">{t.applicant}</th><th scope="col">{t.purpose}</th><th scope="col">{t.amount}</th></tr></thead>
+    <tbody>
+      {grants.map((g) => <tr><td>{g.applicant}</td><td>{g.purpose}</td><td>{g.amount}</td></tr>)}
+    </tbody>
+  </table>
+</div>

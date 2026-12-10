@@ -1,0 +1,64 @@
+/* Site-level layout on top of the design system's component styles. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body.tt { min-height: 100vh; }
+
+/* ---------- Home hero: title, jar, text. On phones the jar sits right under the title. ---------- */
+.tt-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-areas: "title jar" "copy jar"; grid-template-rows: auto 1fr; row-gap: var(--space-6); align-items: start; }
+.tt-hero__title { grid-area: title; align-self: end; }
+.tt-hero__copy { grid-area: copy; }
+.tt .tt-hero__jar { grid-area: jar; align-self: center; transform: rotate(3deg); }
+.tt .tt-hero__jar svg { width: 100%; height: auto; overflow: visible; }
+.tt-hero__text > p:first-child { font-size: 20px; line-height: 31px; }
+.tt-hero__text { max-width: 36em; }
+
+/* ---------- Sections on the home page ---------- */
+.sec-title { margin-bottom: var(--space-6); }
+.sec-more { margin: var(--space-6) 0 0; }
+.about-links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); }
+.about-links a { font-weight: 700; }
+
+/* ---------- Text pages: contents list beside the text ---------- */
+.doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.doc--plain { grid-template-columns: minmax(0, 1fr); }
+.doc .tt-toc { position: sticky; top: var(--space-6); }
+.tt-toc a:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+.tt-prose > :first-child { margin-top: 0; }
+.tt-prose > p:first-child { font-size: 20px; line-height: 31px; }
+.tt-prose h2, .tt-prose h3 { scroll-margin-top: var(--space-6); }
+.tt-prose ul ul { margin-top: var(--space-2); }
+.tt-prose ul ul li::before { background: none; box-shadow: inset 0 0 0 2px var(--molasses); }
+.tt-prose ol { padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+.tt-prose a { overflow-wrap: anywhere; }
+
+/* ---------- Grants list ---------- */
+.list { display: flex; flex-direction: column; gap: var(--space-12); }
+.tt-acc__table { padding-bottom: var(--space-6); }
+
+/* ---------- Phone menu: the three-line icon opens the links ---------- */
+.tt .tt-menu { display: none; width: auto; height: auto; }
+.tt-menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; list-style: none; cursor: pointer; color: var(--ink); }
+.tt-menu summary::-webkit-details-marker { display: none; }
+.tt-menu summary svg { width: 28px; height: 28px; }
+.tt-menu__panel { display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--space-2); }
+.tt-menu__panel > nav:first-child { display: flex; flex-direction: column; gap: var(--space-3); }
+.tt-menu__panel > nav:first-child a { color: var(--ink); font: 600 22px/30px var(--font-display); font-variation-settings: "SOFT" 100; text-decoration: none; }
+.tt-menu__panel > nav:first-child a[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 7px; }
+.tt-menu__panel .tt-lang { justify-self: start; align-self: flex-start; }
+
+@media (max-width: 900px) {
+  .tt-nav a { font-size: 17px; }
+  .tt-nav { gap: var(--space-1) var(--space-4); }
+}
+
+@media (max-width: 760px) {
+  .tt-header { position: relative; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .tt .tt-menu { display: block; justify-self: stretch; }
+  .tt-menu summary { position: absolute; top: var(--space-4); right: 0; }
+  .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; row-gap: var(--space-6); }
+  .tt .tt-hero__jar { max-width: 200px; justify-self: start; margin-left: var(--space-4); }
+  .tt-hero__text > p:first-child, .tt-prose > p:first-child { font-size: 18px; line-height: 28px; }
+  .doc { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .doc .tt-toc { display: none; }
+}

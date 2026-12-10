@@ -1,0 +1,39 @@
+/* Design tokens — mirror of the TTER design system. Change values here to restyle the whole site. */
+:root {
+  /* color */
+  --orange: #ff9147;
+  --orange-brand: #fd6602;
+  --squiggle: #ffa367;
+  --squiggle-deep: #f98b40;
+  --sheet: rgba(255, 161, 97, 0.7);
+  --orange-shade: #e5772f;
+  --ink: #2b2622;
+  --molasses: #963600;
+  --on-molasses: #ffe3cc;
+  --cream: #fff9f2;
+  --honey: #ffb52e;
+  --charcoal: #333333;
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  /* radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  /* shadow */
+  --shadow-soft: 0 10px 28px rgba(43, 38, 34, 0.18);
+  /* layout */
+  --content-width: 1120px;
+  --prose-width: 680px;
+  /* type */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

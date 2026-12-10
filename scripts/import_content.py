@@ -1,0 +1,51 @@
+"""One-off import of the TTER pages from ayy.fi into this site's content files.
+
+Usage:  python3 scripts/import_content.py <folder with downloaded html> 
+The folder holds fi-home.html, fi-apply.html, fi-payout.html, fi-grants.html and the same for en and sv.
+After the import the Markdown files under src/content/pages are the source of truth: edit them directly.
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ayy_convert import page, grants
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOME_TITLE = {"fi": "Teekkaritoiminnan edistämisrahasto"}
+
+def tidy(md):
+    md = re.sub(r"tter\((?:ät|at)\)ayy\.fi", "tter@ayy.fi", md)
+    md = md.replace(", pdf, attachment]", " (pdf)]")
+    return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
+
+def amount(a):
+    """Write a sum the Finnish way, 8 000,00 (with a non-breaking space), whatever spacing the source used."""
+    t = re.sub(r"[\s\u00a0\u202f€]", "", a)
+    if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d{2}", t): t = t.replace(",", "").replace(".", ",")   # 3,500.00 -> 3500,00
+    if not re.fullmatch(r"\d+(,\d{1,2})?", t): return a
+    whole, _, dec = t.partition(",")
+    return re.sub(r"(?<=\d)(?=(\d{3})+$)", "\u00a0", whole) + "," + (dec + "00")[:2]
+
+def write(lang, key, title, body):
+    d = os.path.join(ROOT, "src", "content", "pages", lang); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, key + ".md"), "w", encoding="utf-8").write("---\ntitle: %s\n---\n\n%s" % (json.dumps(title, ensure_ascii=False), tidy(body)))
+
+def main(src):
+    for lang in ("fi", "en", "sv"):
+        _, md, _ = page(os.path.join(src, "%s-home.html" % lang))
+        parts = re.split(r"(?m)^## (.+)$", md)           # ['', h2a, intro, h2b, about..., h2c, ...]
+        write(lang, "home", HOME_TITLE.get(lang, parts[1].strip()), parts[2])
+        about = "".join(("## " + p if k % 2 else p) for k, p in enumerate(parts[4:]))
+        about = re.sub(r"\A\s*### ", "## ", about)
+        write(lang, "about", parts[3].strip(), about)
+        for key in ("apply", "payout"):
+            _, md, _ = page(os.path.join(src, "%s-%s.html" % (lang, key)))
+            parts = re.split(r"(?m)^## (.+)$", md, maxsplit=1)
+            write(lang, key, parts[1].strip(), parts[2])
+    _, _, main_node = page(os.path.join(src, "fi-grants.html"))
+    out = []
+    for m in grants(main_node):
+        out.append({"meeting": re.sub(r"^\D+", "", m["meeting"]), "grants": [{"applicant": r[0], "purpose": r[1], "amount": amount(r[2])} for r in m["rows"]]})
+    os.makedirs(os.path.join(ROOT, "src", "data"), exist_ok=True)
+    json.dump(out, open(os.path.join(ROOT, "src", "data", "grants.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(len(out), "meetings imported")
+
+if __name__ == "__main__": main(sys.argv[1])

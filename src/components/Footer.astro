@@ -1,0 +1,27 @@
+---
+import { languages, pageKeys, ui, href, email, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; current: PageKey | null }
+const { lang, current } = Astro.props;
+const t = ui[lang];
+---
+<footer class="tt-footer">
+  <div class="tt-wrap">
+    <div class="tt-footer__sheet">
+      <div class="tt-footer__grid">
+        <div>
+          <p class="tt-footer__mail">{email}</p>
+        </div>
+        <address>{t.address.map((line) => <>{line}<br /></>)}</address>
+        <ul>
+          {pageKeys.filter((k) => k !== 'home').map((key) => <li><a href={href(lang, key)}>{t.nav[key]}</a></li>)}
+        </ul>
+      </div>
+      <div class="tt-footer__base">
+        <span>{t.address[0]}</span>
+        <nav class="tt-lang" aria-label={t.language}>
+          {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
