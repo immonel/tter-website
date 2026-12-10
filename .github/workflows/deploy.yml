@@ -30,6 +30,30 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Each build names its stylesheet and scripts after their content, and a deploy replaces the whole
+      # site. A browser may still hold a page from before the deploy for a few minutes, pointing at the
+      # previous names. Keep those earlier files in the deploy so such a page still finds them.
+      - name: Restore stylesheets and scripts from earlier deploys
+        uses: actions/cache/restore@v4
+        with:
+          path: .earlier-assets
+          key: earlier-assets-${{ github.run_id }}
+          restore-keys: earlier-assets-
+      - name: Keep earlier stylesheets and scripts available
+        run: |
+          mkdir -p .earlier-assets
+          # forget files that no build has produced for 30 days
+          find .earlier-assets -type f -mtime +30 -delete
+          # remember this build's files (copying refreshes their date)
+          find dist/_astro -maxdepth 1 -type f \( -name '*.css' -o -name '*.js' \) -exec cp {} .earlier-assets/ \;
+          # put the earlier ones next to the new ones, never overwriting
+          cp -Rn .earlier-assets/. dist/_astro/
+          ls -1 .earlier-assets | wc -l
+      - name: Save them for the next deploy
+        uses: actions/cache/save@v4
+        with:
+          path: .earlier-assets
+          key: earlier-assets-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -21,6 +21,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Safety net: if a stylesheet cannot be loaded (for example a page kept from before an update asks for
+         a file that is gone), fetch the page fresh once. The time check stops it from ever looping. -->
+    <script is:inline>
+      addEventListener('error', function (event) {
+        var el = event.target;
+        if (!el || el.tagName !== 'LINK' || el.rel !== 'stylesheet') return;
+        try {
+          var last = Number(sessionStorage.getItem('tter-style-reload') || 0);
+          if (Date.now() - last < 60000) return;
+          sessionStorage.setItem('tter-style-reload', String(Date.now()));
+        } catch (e) { return; }
+        location.reload();
+      }, true);
+    </script>
     <!-- Work in progress: remove this line and public/robots.txt when the site may be indexed. -->
     <meta name="robots" content="noindex, nofollow" />
     <!-- The page is orange in every colour mode: tell the browser, so it never paints a dark blank frame while loading. -->
