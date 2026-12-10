@@ -57,7 +57,7 @@ body.tt { min-height: 100vh; }
   .tt .tt-menu { display: block; justify-self: stretch; }
   .tt-menu summary { position: absolute; top: var(--space-4); right: 0; }
   .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "jar" "copy"; row-gap: var(--space-6); }
-  .tt .tt-hero__jar { max-width: 200px; justify-self: start; margin-left: var(--space-4); }
+  .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
   .tt-hero__text > p:first-child, .tt-prose > p:first-child { font-size: 18px; line-height: 28px; }
   .doc { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .doc .tt-toc { display: none; }
