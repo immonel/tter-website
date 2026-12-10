@@ -6,4 +6,4 @@ TTE är en fond som grundades år 2006 för att stödja Aalto-universitetets stu
 
 På den här sidan hittar du anvisningar för att söka och lyfta bidrag.
 
-Blanketter för att skicka in ansökan och lämna in rapporten hittar du [här](https://lomake.ayy.fi/tter/).
+Blanketter för att skicka in ansökan och lämna in rapporten hittar du [här](#lomakkeet).

@@ -2,7 +2,7 @@
 title: "Sök bidrag"
 ---
 
-Den här sidan innehåller viktiga instruktioner för att ansöka om bidrag. Läs hela sidan noga innan du börjar fylla i ansökningsformuläret!
+**Den här sidan innehåller viktiga instruktioner för att ansöka om bidrag. Läs hela sidan noga innan du börjar fylla i ansökningsformuläret!**
 
 TTE-fonden delar ut bidrag på två sätt: via **fortlöpande ansökning** och**ansökningsrundor**. Bidrag ansöks med en nätblankett som kan fyllas i när som helst, men kontrollera datumen för ansökningsrundorna och beslutstidtabellen med beaktande av tidtabellen för ditt projekt.
 
@@ -22,7 +22,7 @@ Fonden har inte tagit i bruk en starkt förutbestämd bidragslinje utan styrgrup
 
 Därtill förhåller sig styrgruppen mycket kritiskt till olika exkursioner och studieresor eftersom finansiering av dem borde fås från företagsvärlden eller av universitetet. I kapitalanskaffningen för sådana projekt lönar det sig att utforska möjligheter till tillexempel talkoarbete, sponsoravtal och bidrag från till exempel Esbo stad eller Helsingfors stad.
 
-Ansökningsblanketten hittar du [här](https://lomake.ayy.fi/tter/).
+Ansökningsblanketten hittar du [här](#lomakkeet).
 
 ## Fortlöpande ansökan
 

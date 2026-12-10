@@ -6,4 +6,4 @@ TTER on vuonna 2006 perustettu rahasto, joka tukee Aalto-yliopiston opiskelijoid
 
 Tältä sivustolta löydät ohjeet avustusten hakemiseen ja nostamiseen sekä muuta tietoa rahastosta.
 
-Lomakkeet hakemusten lähettämiseen ja raporttien palauttamiseen löydät [täältä](http://lomake.ayy.fi/tter).
+Lomakkeet hakemusten lähettämiseen ja raporttien palauttamiseen löydät [täältä](#lomakkeet).

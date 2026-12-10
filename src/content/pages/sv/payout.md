@@ -12,7 +12,7 @@ Om man avvikit från de genomförandesätt, utgifter el dyl. som presenterats i 
 
 TTE-fonden strävar att i framtiden inspirera studerande genom att publicera slutrapporternas bilder och rapportdelar på TTE:s webbplats. Håll alltså i sinnet att rapportens texter och bilder ska vara publiceringsbara.
 
-Slutrapporterna lämnas in via TTE:s blankettsystem som finns [här](https://lomake.ayy.fi/tter/raporttien-palautus/).
+Slutrapporterna lämnas in via TTE:s blankettsystem som finns [här](#lomakkeet).
 
 ## Förskottsbetalning
 

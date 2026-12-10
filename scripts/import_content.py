@@ -14,6 +14,7 @@ HOME_TITLE = {"fi": "Teekkaritoiminnan edistämisrahasto"}
 def tidy(md):
     md = re.sub(r"tter\((?:ät|at)\)ayy\.fi", "tter@ayy.fi", md)
     md = md.replace(", pdf, attachment]", " (pdf)]")
+    md = re.sub(r"\(https?://lomake\.ayy\.fi/tter[^)]*\)", "(#lomakkeet)", md)   # the forms are buttons on the page itself
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
 def amount(a):
@@ -39,7 +40,10 @@ def main(src):
         for key in ("apply", "payout"):
             _, md, _ = page(os.path.join(src, "%s-%s.html" % (lang, key)))
             parts = re.split(r"(?m)^## (.+)$", md, maxsplit=1)
-            write(lang, key, parts[1].strip(), parts[2])
+            body = parts[2].strip()
+            if key == "apply":   # the opening notice is bold
+                first, _, rest = body.partition("\n\n"); body = "**" + first.strip() + "**\n\n" + rest
+            write(lang, key, parts[1].strip(), body)
     _, _, main_node = page(os.path.join(src, "fi-grants.html"))
     out = []
     for m in grants(main_node):

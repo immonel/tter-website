@@ -21,6 +21,7 @@ export const ui = {
     siteName: 'TTER',
     nav: { home: 'Etusivu', apply: 'Hae avustusta', payout: 'Avustuksen nostaminen', grants: 'Myönnetyt avustukset', about: 'Tietoa rahastosta' },
     menu: 'Valikko',
+    forms: 'Lomakkeet',
     mainNav: 'Päävalikko',
     language: 'Kieli',
     onThisPage: 'Tällä sivulla',
@@ -33,6 +34,7 @@ export const ui = {
     siteName: 'TTE Fund',
     nav: { home: 'Home', apply: 'Apply for a grant', payout: 'Receiving the grant', grants: 'Awarded grants', about: 'Information about the fund' },
     menu: 'Menu',
+    forms: 'Forms',
     mainNav: 'Main navigation',
     language: 'Language',
     onThisPage: 'On this page',
@@ -45,6 +47,7 @@ export const ui = {
     siteName: 'TTER',
     nav: { home: 'Hem', apply: 'Sök bidrag', payout: 'Att lyfta bidrag', grants: 'Beviljade bidrag', about: 'Information om fonden' },
     menu: 'Meny',
+    forms: 'Blanketter',
     mainNav: 'Huvudmeny',
     language: 'Språk',
     onThisPage: 'På den här sidan',
@@ -54,6 +57,29 @@ export const ui = {
     notFound: 'Sidan hittades inte',
   },
 } as const;
+
+// The fund's forms. Names are the ones used on AYY's forms page (ayy.fi/fi/lomake).
+export const forms = {
+  continuous: {
+    url: 'https://opnform.com/forms/jatkuva-haku-the-continuous-application-period-h00hig',
+    label: { fi: 'Jatkuva haku', en: 'The continuous application period', sv: 'Kontinuerlig ansökan' },
+  },
+  round: {
+    url: 'https://opnform.com/forms/hakukierros-application-round-fatqwz',
+    label: { fi: 'Hakukierros', en: 'Application round', sv: 'Ansökningsomgång' },
+  },
+  payout: {
+    url: 'https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7',
+    label: { fi: 'Nostettavan avustuksen tiedot', en: 'Details of the grant to be withdrawn', sv: 'Uppgifter om bidrag som ska lyftas' },
+  },
+} as const;
+export type FormKey = keyof typeof forms;
+// Which forms each page offers. Text in the pages links to them with (#lomakkeet).
+export const pageForms: Partial<Record<PageKey, FormKey[]>> = {
+  home: ['continuous', 'round', 'payout'],
+  apply: ['continuous', 'round'],
+  payout: ['payout'],
+};
 
 export const email = 'tter@ayy.fi';
 

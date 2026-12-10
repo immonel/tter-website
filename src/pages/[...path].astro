@@ -3,9 +3,10 @@ import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import GrantTable from '../components/GrantTable.astro';
+import FormLinks from '../components/FormLinks.astro';
 import jar from '../assets/honey-jar.svg?raw';
 import meetings from '../data/grants.json';
-import { languages, pageKeys, slugs, ui, href, defaultLang, type Lang, type PageKey } from '../i18n';
+import { languages, pageKeys, slugs, ui, href, defaultLang, pageForms, type Lang, type PageKey } from '../i18n';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) =>
@@ -27,6 +28,7 @@ const rendered = entry ? await render(entry) : null;
 const Content = rendered?.Content;
 const sections = rendered?.headings.filter((h) => h.depth === 2) ?? [];
 const title = entry ? entry.data.title : t.nav.grants;
+const formKeys = pageForms[key] ?? [];
 
 const about = key === 'home' ? await getEntry('pages', `${lang}/about`) : null;
 const aboutSections = about ? (await render(about)).headings.filter((h) => h.depth === 2) : [];
@@ -44,7 +46,7 @@ const OPEN_MEETINGS = 2;
             <div class="tt-hero__jar" set:html={jar} />
             <div class="tt-hero__copy">
               <div class="tt-prose tt-hero__text"><Content /></div>
-              <div class="tt-row"><a class="tt-btn" href={href(lang, 'apply')}>{t.nav.apply} <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+              <FormLinks lang={lang} keys={formKeys} id="lomakkeet" />
             </div>
           </div>
         </div>
@@ -80,7 +82,11 @@ const OPEN_MEETINGS = 2;
               {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
             </nav>
           )}
-          <div class="tt-prose"><Content /></div>
+          <div class="doc-main">
+            {formKeys.length > 0 && <FormLinks lang={lang} keys={formKeys} id="lomakkeet" />}
+            <div class="tt-prose"><Content /></div>
+            {formKeys.length > 0 && <FormLinks lang={lang} keys={formKeys} />}
+          </div>
         </main>
       )}
       {key === 'grants' && (

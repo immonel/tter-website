@@ -1,0 +1,16 @@
+---
+import { forms, ui, type FormKey, type Lang } from '../i18n';
+interface Props { lang: Lang; keys: FormKey[]; id?: string }
+const { lang, keys, id } = Astro.props;
+---
+<div class="forms" id={id}>
+  <h2 class="forms__title">{ui[lang].forms}</h2>
+  <div class="tt-row">
+    {keys.map((k) => (
+      <a class="tt-btn" href={forms[k].url} rel="noopener">
+        {forms[k].label[lang]}
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h6.5V11M13 5 5 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    ))}
+  </div>
+</div>

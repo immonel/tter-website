@@ -6,4 +6,4 @@ TTE Fund (TTER), established in 2006, supports projects, events, acquisitions, a
 
 On this website, you can find instructions for applying for and receiving grants, along with other information about the Fund.
 
-The forms for submitting an application and handing in your report can be found [here](https://lomake.ayy.fi/tter/).
+The forms for submitting an application and handing in your report can be found [here](#lomakkeet).

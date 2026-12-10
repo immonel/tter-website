@@ -2,7 +2,7 @@
 title: "Apply for a grant"
 ---
 
-This page contains instructions for applying for a grant. Read the entire page carefully before you start filling out the application form!
+**This page contains instructions for applying for a grant. Read the entire page carefully before you start filling out the application form!**
 
 The Fund for the Promotion of Teekkari Operations awards grants in two ways: through the continuous application process and during application rounds. Applications are submitted by completing an online form, which is available at any time. However, it is essential to ensure that the deadlines for applications rounds and the scheduling of decisions align with your project’s timeline.
 
@@ -22,7 +22,7 @@ The Fund does not adhere to a strictly defined policy in its grant allocation pr
 
 In addition, the Directorate is highly critical of funding excursions and study trips, as such funding be available from either the corporate world or the university. When fundraising for such projects, you should look into opportunities for collective work efforts, sponsor deals and funding from the City of Espoo or Helsinki, for example. If your project includes students from the Aalto School of Business, you may also apply grants from [KY foundation](https://ky.fi/foundation-subsidies/).
 
-You can access the application form [here](https://lomake.ayy.fi/tter/)
+You can access the application form [here](#lomakkeet)
 
 ## Continuous application
 

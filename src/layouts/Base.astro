@@ -4,6 +4,7 @@ import '@fontsource-variable/figtree';
 import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { languages, ui, href, type Lang, type PageKey } from '../i18n';
@@ -20,13 +21,50 @@ const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Work in progress: remove this line and public/robots.txt when the site may be indexed. -->
     <meta name="robots" content="noindex, nofollow" />
+    <!-- The page is orange in every colour mode: tell the browser, so it never paints a dark blank frame while loading. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ff9147" />
     <title>{fullTitle}</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    <!-- Swaps pages in place instead of loading a new document, so there is no blank frame between pages. -->
+    <ClientRouter />
     {current && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, current), Astro.site)} />)}
   </head>
   <body class="tt">
-    <div class="tt-wrap"><Header lang={lang} current={current} /></div>
+    <div class="tt-top"><div class="tt-wrap"><Header lang={lang} current={current} /></div></div>
     <slot />
     <Footer lang={lang} current={current} />
+    <script>
+      // Expandable blocks (older meetings, the phone menu) slide open and closed instead of jumping.
+      function animate(details: HTMLDetailsElement) {
+        if (details.dataset.animated) return;
+        details.dataset.animated = 'true';
+        const summary = details.querySelector('summary');
+        if (!summary) return;
+        let running: Animation | null = null;
+        summary.addEventListener('click', (event) => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          event.preventDefault();
+          running?.finish();
+          const closing = details.open;
+          const from = details.offsetHeight;
+          details.open = !closing;
+          const to = details.offsetHeight;
+          details.open = true; // keep the content rendered while it moves
+          details.style.overflow = 'hidden';
+          running = details.animate({ height: [`${from}px`, `${to}px`] }, { duration: 260, easing: 'ease' });
+          running.onfinish = () => {
+            details.open = !closing;
+            details.style.overflow = '';
+            running = null;
+          };
+        });
+      }
+      function setup() {
+        document.querySelectorAll<HTMLDetailsElement>('details.tt-acc, details.tt-menu').forEach(animate);
+      }
+      // Runs on first load and again after each in-place page swap.
+      document.addEventListener('astro:page-load', setup);
+    </script>
   </body>
 </html>

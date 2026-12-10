@@ -1,8 +1,16 @@
 /* Site-level layout on top of the design system's component styles. */
 
-html { scroll-behavior: smooth; }
+/* The orange starts at the root element, so nothing else can show through before or between pages. */
+html { background: var(--orange); color-scheme: light; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body.tt { min-height: 100vh; }
+
+/* ---------- The nav row stays at the top while the page scrolls. It is the ground colour, so it reads as part of the page, not a bar. ---------- */
+:root { --top-height: 88px; }
+.tt-top { position: sticky; top: 0; z-index: 20; background: var(--orange); }
+.tt-top .tt-header { padding-block: var(--space-3); }
+/* a short fade under the row, so content slides away beneath it instead of being cut by an edge */
+.tt-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--space-4); background: linear-gradient(var(--orange), transparent); pointer-events: none; }
 
 /* ---------- Home hero: title, jar, text. Tablets keep the jar at the right of the title; on phones it drops under the title. ---------- */
 .tt-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-areas: "title jar" "copy jar"; grid-template-rows: auto 1fr; row-gap: var(--space-6); align-items: start; }
@@ -22,15 +30,20 @@ body.tt { min-height: 100vh; }
 /* ---------- Text pages: contents list beside the text ---------- */
 .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-16); align-items: start; }
 .doc--plain { grid-template-columns: minmax(0, 1fr); }
-.doc .tt-toc { position: sticky; top: var(--space-6); }
+.doc .tt-toc { position: sticky; top: calc(var(--top-height) + var(--space-4)); }
 .tt-toc a:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
 .tt-prose > :first-child { margin-top: 0; }
 .tt-prose > p:first-child { font-size: 20px; line-height: 31px; }
-.tt-prose h2, .tt-prose h3 { scroll-margin-top: var(--space-6); }
+.tt-prose h2, .tt-prose h3 { scroll-margin-top: calc(var(--top-height) + var(--space-4)); }
 .tt-prose ul ul { margin-top: var(--space-2); }
 .tt-prose ul ul li::before { background: none; box-shadow: inset 0 0 0 2px var(--molasses); }
 .tt-prose ol { padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
 .tt-prose a { overflow-wrap: anywhere; }
+
+/* ---------- Links to the forms: always buttons, never only a word in a sentence ---------- */
+.forms { display: flex; flex-direction: column; gap: var(--space-3); scroll-margin-top: calc(var(--top-height) + var(--space-4)); }
+.forms__title { margin: 0; font: 700 14px/20px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.doc-main { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
 
 /* ---------- Grants list ---------- */
 .list { display: flex; flex-direction: column; gap: var(--space-12); }
@@ -53,9 +66,11 @@ body.tt { min-height: 100vh; }
 }
 
 @media (max-width: 760px) {
+  :root { --top-height: 72px; }
+  .tt-top { max-height: 100vh; overflow-y: auto; }
   .tt-header { position: relative; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .tt .tt-menu { display: block; justify-self: stretch; }
-  .tt-menu summary { position: absolute; top: var(--space-4); right: 0; }
+  .tt-menu summary { position: absolute; top: var(--space-3); right: 0; }
   .tt-hero__grid { grid-template-columns: minmax(0, 1fr) 180px; grid-template-areas: "title jar" "copy copy"; column-gap: var(--space-6); row-gap: var(--space-6); align-items: center; }
   .tt .tt-hero__jar { max-width: 180px; justify-self: end; }
   .tt-hero__title { align-self: center; }

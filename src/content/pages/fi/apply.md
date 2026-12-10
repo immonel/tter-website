@@ -2,7 +2,7 @@
 title: "Hae avustusta"
 ---
 
-Tällä sivulla on tärkeitä ohjeita avustuksen hakemiseen. Lue koko sivu huolella läpi, ennen kuin alat täyttämään hakulomaketta!
+**Tällä sivulla on tärkeitä ohjeita avustuksen hakemiseen. Lue koko sivu huolella läpi, ennen kuin alat täyttämään hakulomaketta!**
 
 Teekkaritoiminnan edistämisrahasto jakaa avustuksia kahdella tapaa: **jatkuvan haun** sekä **hakukierrosten** kautta. Avustusta haetaan nettilomakkeella, jonka voi täyttää milloin vain, mutta tarkista hakukierrosten eräpäivät ja päätösten aikataulujen yhteensopivuus projektisi aikataulun kanssa.
 
@@ -22,7 +22,7 @@ Rahastolla ei ole käytössä etukäteen tiukasti määriteltyä avustuslinjaa, 
 
 Lisäksi johtokunta suhtautuu erilaisiin ekskursioihin- sekä opintomatkoihin erittäin kriittisesti, koska niihin rahoitus pitäisi löytyä joko yritysmaailmasta tai yliopistolta. Tällaisten projektien varainhankinnassa kannattaa tutkia mahdollisuuksia esimerkiksi talkootöihin, sponsorisopimuksiin ja avustuksiin esimerkiksi Espoon tai Helsingin kaupungilta. Jos projektinne osallistaa erityisesti kauppatieteiden opiskelijoita, niin voitte hakea avustusta myös [KY-säätiöltä](https://www.kyfoundation.fi/).
 
-Hakulomakkeeseen pääset [tästä](https://lomake.ayy.fi/tter/)
+Hakulomakkeeseen pääset [tästä](#lomakkeet)
 
 ## Avustusaikataulu
 
