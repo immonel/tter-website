@@ -42,7 +42,7 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 - One column up to `content-width`; inside a content page's sheet, a 220px table of contents beside a `prose-width` column.
 - Navigation is one row in the display serif that stays at the top of the window while the page scrolls: Etusivu, Hae avustusta, Avustuksen nostaminen, Myönnetyt avustukset, Tietoa rahastosta. The logo sits at its left, the FI / EN / SV switcher at its right. The current page is underlined. The row is the ground colour with a short fade beneath it — no dropdowns, no border, no shadow. On phones it collapses behind a borderless three-line icon.
 - Rules belong to rows: a hairline between rows, a 2px `ink` rule above a list or table.
-- Controls are pills (`radius-pill`). `shadow-soft` appears on a hovered button, nowhere else.
+- Controls are pills (`radius-pill`). There are no shadows anywhere. A hovered button darkens — filled ones to `molasses-deep`, outlined ones to `squiggle-deep` — and does not move.
 - The footer has no container: it sits on the orange ground, `space-24` below the last sheet, its text aligned with the text inside the sheets, closed by a 2px `ink` rule.
 - The fund's forms are outside this site. Every page that concerns a form shows it as a button that goes straight to that one form (FormLinks), at the top and again at the end of the text; a sentence that mentions a form links to those buttons. Never link to a general forms page.
 
@@ -66,7 +66,7 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 - Keyboard focus is a solid 3px `ink` ring, 3px off the control, on every ground.
 - Buttons are 52px tall; the phone menu icon has a 44px target; no target is under 28px.
 - In-page jumps stop below the sticky nav row, never underneath it.
-- Motion is limited to a 2px lift on hovered buttons, a short cross-fade between pages, and expandable blocks sliding open and closed. All of it is removed under `prefers-reduced-motion`.
+- Motion is limited to a short cross-fade between pages and expandable blocks sliding open and closed. Buttons change colour on hover; they do not lift or move. All of it is removed under `prefers-reduced-motion`.
 
 ## Motifs
 

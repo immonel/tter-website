@@ -37,12 +37,13 @@
 .tt-num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Button ---------- */
-.tt-btn, .tt a.tt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 52px; padding: 0 var(--space-6); border: 2px solid var(--molasses); border-radius: var(--radius-pill); background: var(--molasses); color: var(--on-molasses); font: 700 17px/1 var(--font-sans); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap; }
-.tt-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.tt-btn, .tt a.tt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 52px; padding: 0 var(--space-6); border: 2px solid var(--molasses); border-radius: var(--radius-pill); background: var(--molasses); color: var(--on-molasses); font: 700 17px/1 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; white-space: nowrap; }
+.tt-btn:hover, .tt a.tt-btn:hover { background: var(--molasses-deep); border-color: var(--molasses-deep); }
 .tt-btn--ghost, .tt a.tt-btn--ghost { background: var(--orange); border-color: var(--molasses-deep); color: var(--ink); }
+.tt-btn--ghost:hover, .tt a.tt-btn--ghost:hover, .tt .tt-sheet .tt-btn--ghost:hover { background: var(--squiggle-deep); border-color: var(--molasses-deep); }
 .tt-btn--sm, .tt a.tt-btn--sm { height: 42px; padding: 0 var(--space-4); font-size: 15px; }
 .tt-btn svg { width: 18px; height: 18px; flex: none; }
-@media (prefers-reduced-motion: reduce) { .tt-btn { transition: none; } .tt-btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tt-btn { transition: none; } }
 
 /* ---------- Header: one centred row at the very top ---------- */
 .tt-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding-block: var(--space-4); }

@@ -6,6 +6,9 @@ html { background: var(--orange); color-scheme: light; scroll-behavior: smooth; 
 body.tt { min-height: 100vh; }
 
 /* The sticky nav row (.tt-top) and the form buttons (.forms) are styled in components.css. */
+/* Nav labels never break onto a second line, even for the instant before the font has arrived. */
+.tt-nav { flex-wrap: nowrap; }
+.tt-nav a { white-space: nowrap; }
 
 
 /* ---------- Home hero: title, jar, text. Tablets keep the jar at the right of the title; on phones it sits above the title. ---------- */
