@@ -1,1 +1,1 @@
-“Myönnetyt avustukset” at 1280px: the two newest meetings as GrantTables with real rows, older meetings collapsed and sliding open.
+“Myönnetyt avustukset” at 1280px: every board meeting as an accordion row, newest first, with only the newest open; each opens to its GrantTable.

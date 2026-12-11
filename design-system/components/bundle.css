@@ -119,6 +119,7 @@
 .tt-acc[open] summary::after { content: "–"; }
 .tt-acc__body { padding-bottom: var(--space-6); max-width: 40em; }
 .tt-acc__body > :first-child { margin-top: 0; }
+.tt-acc__table { padding-bottom: var(--space-6); }
 
 /* ---------- Prose ---------- */
 .tt-prose { max-width: 680px; }

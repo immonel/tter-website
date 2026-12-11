@@ -41,7 +41,6 @@ body.tt { min-height: 100vh; }
 
 /* ---------- Grants list ---------- */
 .list { display: flex; flex-direction: column; gap: var(--space-12); }
-.tt-acc__table { padding-bottom: var(--space-6); }
 
 /* ---------- Phone menu: the three-line icon opens the links ---------- */
 .tt .tt-menu { display: none; width: auto; height: auto; }

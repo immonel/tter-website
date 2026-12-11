@@ -33,8 +33,6 @@ const formKeys = pageForms[key] ?? [];
 const about = key === 'home' ? await getEntry('pages', `${lang}/about`) : null;
 const aboutSections = about ? (await render(about)).headings.filter((h) => h.depth === 2) : [];
 
-// How many of the newest meetings are shown open on the grants page; the rest are collapsed.
-const OPEN_MEETINGS = 2;
 ---
 <Base lang={lang} current={key} title={title}>
   {key === 'home' && Content && (
@@ -93,21 +91,13 @@ const OPEN_MEETINGS = 2;
         </main>
       )}
       {key === 'grants' && (
-        <main class="tt-sheet list">
-          {meetings.slice(0, OPEN_MEETINGS).map((m) => (
-            <section>
-              <div class="tt-meeting"><h2 class="tt-heading-md">{t.meeting} {m.meeting}</h2></div>
-              <GrantTable lang={lang} grants={m.grants} />
-            </section>
+        <main class="tt-sheet">
+          {meetings.map((m, index) => (
+            <details class="tt-acc" open={index === 0}>
+              <summary>{t.meeting} {m.meeting}</summary>
+              <div class="tt-acc__table"><GrantTable lang={lang} grants={m.grants} /></div>
+            </details>
           ))}
-          <section>
-            {meetings.slice(OPEN_MEETINGS).map((m) => (
-              <details class="tt-acc">
-                <summary>{t.meeting} {m.meeting}</summary>
-                <div class="tt-acc__table"><GrantTable lang={lang} grants={m.grants} /></div>
-              </details>
-            ))}
-          </section>
         </main>
       )}
     </div>
