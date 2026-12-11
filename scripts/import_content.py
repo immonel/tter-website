@@ -35,7 +35,9 @@ def main(src):
     for lang in ("fi", "en", "sv"):
         _, md, _ = page(os.path.join(src, "%s-home.html" % lang))
         parts = re.split(r"(?m)^## (.+)$", md)           # ['', h2a, intro, h2b, about..., h2c, ...]
-        write(lang, "home", HOME_TITLE.get(lang, parts[1].strip()), parts[2])
+        # the "forms can be found here" line is dropped: the buttons are right below the text
+        intro = re.sub(r"\n[^\n]*\]\(https?://lomake\.ayy\.fi/tter[^)]*\)\.?\n", "\n", parts[2])
+        write(lang, "home", HOME_TITLE.get(lang, parts[1].strip()), intro)
         about = "".join(("## " + p if k % 2 else p) for k, p in enumerate(parts[4:]))
         about = re.sub(r"\A\s*### ", "## ", about)
         write(lang, "about", parts[3].strip(), about)
