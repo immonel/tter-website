@@ -1,8 +1,13 @@
 /* Site-level layout on top of the design system's component styles. */
 
 /* The orange starts at the root element, so nothing else can show through before or between pages. */
-html { background: var(--orange); color-scheme: light; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: var(--orange); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: calc(var(--top-height) + var(--space-4)); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* no cross-fade between pages either */
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+#sisalto:focus { outline: none; }
 body.tt { min-height: 100vh; }
 
 /* The sticky nav row (.tt-top) and the form buttons (.forms) are styled in components.css. */

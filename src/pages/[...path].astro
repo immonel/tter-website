@@ -41,7 +41,7 @@ const aboutSections = about ? (await render(about)).headings.filter((h) => h.dep
         <div class="tt-wrap">
           <div class="tt-hero__grid">
             <h1 class="tt-display-xl tt-hero__title">{title}</h1>
-            <div class="tt-hero__jar" set:html={jar} />
+            <div class="tt-hero__jar" aria-hidden="true" set:html={jar} />
             <div class="tt-hero__copy">
               <div class="tt-prose tt-hero__text"><Content /></div>
               <FormLinks lang={lang} keys={formKeys} id="lomakkeet">
@@ -56,7 +56,7 @@ const aboutSections = about ? (await render(about)).headings.filter((h) => h.dep
           <div class="tt-sheet">
             <h2 class="tt-heading-lg sec-title">{t.nav.grants}</h2>
             <div class="tt-meeting"><h3 class="tt-heading-md">{t.meeting} {meetings[0].meeting}</h3></div>
-            <GrantTable lang={lang} grants={meetings[0].grants.slice(0, 6)} />
+            <GrantTable lang={lang} grants={meetings[0].grants.slice(0, 6)} label={`${t.meeting} ${meetings[0].meeting}`} />
             <p class="sec-more"><a class="tt-btn tt-btn--ghost" href={href(lang, 'grants')}>{t.nav.grants}</a></p>
           </div>
         </section>
@@ -94,8 +94,8 @@ const aboutSections = about ? (await render(about)).headings.filter((h) => h.dep
         <main class="tt-sheet">
           {meetings.map((m, index) => (
             <details class="tt-acc" open={index === 0}>
-              <summary>{t.meeting} {m.meeting}</summary>
-              <div class="tt-acc__table"><GrantTable lang={lang} grants={m.grants} /></div>
+              <summary><h2 class="tt-acc__title">{t.meeting} {m.meeting}</h2></summary>
+              <div class="tt-acc__table"><GrantTable lang={lang} grants={m.grants} label={`${t.meeting} ${m.meeting}`} /></div>
             </details>
           ))}
         </main>

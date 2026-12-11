@@ -48,8 +48,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {current && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, current), Astro.site)} />)}
   </head>
   <body class="tt">
+    <a class="tt-skip" href="#sisalto">{t.skip}</a>
     <div class="tt-top"><div class="tt-wrap"><Header lang={lang} current={current} /></div></div>
-    <slot />
+    <div id="sisalto" tabindex="-1"><slot /></div>
     <Footer lang={lang} current={current} />
     <script>
       // Expandable blocks (older meetings, the phone menu) slide open and closed instead of jumping.

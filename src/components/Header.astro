@@ -1,5 +1,5 @@
 ---
-import { languages, pageKeys, ui, href, type Lang, type PageKey } from '../i18n';
+import { languages, languageNames, pageKeys, ui, href, type Lang, type PageKey } from '../i18n';
 import logo from '../assets/tter-logo.svg';
 interface Props { lang: Lang; current: PageKey | null }
 const { lang, current } = Astro.props;
@@ -11,7 +11,7 @@ const t = ui[lang];
     {pageKeys.map((key) => <a href={href(lang, key)} aria-current={key === current ? 'page' : undefined}>{t.nav[key]}</a>)}
   </nav>
   <nav class="tt-lang" aria-label={t.language}>
-    {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+    {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-label={languageNames[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
   </nav>
   <details class="tt-menu">
     <summary aria-label={t.menu}>
@@ -22,7 +22,7 @@ const t = ui[lang];
         {pageKeys.map((key) => <a href={href(lang, key)} aria-current={key === current ? 'page' : undefined}>{t.nav[key]}</a>)}
       </nav>
       <nav class="tt-lang" aria-label={t.language}>
-        {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+        {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-label={languageNames[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
       </nav>
     </div>
   </details>

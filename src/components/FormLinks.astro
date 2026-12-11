@@ -9,7 +9,7 @@ const { lang, keys, id } = Astro.props;
     <slot />
     {keys.map((k) => (
       <a class="tt-btn" href={forms[k].url} rel="noopener">
-        {forms[k].label[lang]}
+        {forms[k].label[lang]}<span class="tt-visually-hidden"> ({ui[lang].external})</span>
         <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h6.5V11M13 5 5 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </a>
     ))}

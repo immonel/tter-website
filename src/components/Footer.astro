@@ -1,5 +1,5 @@
 ---
-import { languages, pageKeys, ui, href, email, type Lang, type PageKey } from '../i18n';
+import { languages, languageNames, pageKeys, ui, href, email, type Lang, type PageKey } from '../i18n';
 interface Props { lang: Lang; current: PageKey | null }
 const { lang, current } = Astro.props;
 const t = ui[lang];
@@ -19,7 +19,7 @@ const t = ui[lang];
       <div class="tt-footer__base">
         <span>{t.address[0]}</span>
         <nav class="tt-lang" aria-label={t.language}>
-          {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+          {languages.map((l) => <a href={href(l, current ?? 'home')} lang={l} hreflang={l} aria-label={languageNames[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
         </nav>
       </div>
     </div>

@@ -66,6 +66,13 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 - Keyboard focus is a solid 3px `ink` ring, 3px off the control, on every ground.
 - Buttons are 52px tall; the phone menu icon has a 44px target; no target is under 28px.
 - In-page jumps stop below the sticky nav row, never underneath it.
+- Every page starts with a skip link to the content; it is hidden until focused.
+- Nothing that takes keyboard focus may end up hidden under the sticky nav row.
+- The language switcher shows FI / EN / SV and is announced with the language's name ("FI – suomeksi").
+- Text in another language than the page is marked with its language. Grant tables are marked Finnish on the English and Swedish pages.
+- On the grants page each meeting row is a heading, and every table is named after its meeting.
+- A button that leaves the site says so to screen readers.
+- The honey jar is decoration and is hidden from screen readers.
 - Motion is limited to a short cross-fade between pages and expandable blocks sliding open and closed. Buttons change colour on hover; they do not lift or move. All of it is removed under `prefers-reduced-motion`.
 
 ## Motifs

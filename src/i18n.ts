@@ -21,6 +21,8 @@ export const ui = {
     siteName: 'TTER',
     nav: { home: 'Etusivu', apply: 'Hae avustusta', payout: 'Avustuksen nostaminen', grants: 'Myönnetyt avustukset', about: 'Tietoa rahastosta' },
     menu: 'Valikko',
+    skip: 'Siirry sisältöön',
+    external: 'avautuu toisella sivustolla',
     forms: 'Lomakkeet',
     mainNav: 'Päävalikko',
     language: 'Kieli',
@@ -34,6 +36,8 @@ export const ui = {
     siteName: 'TTE Fund',
     nav: { home: 'Home', apply: 'Apply for a grant', payout: 'Receiving the grant', grants: 'Awarded grants', about: 'Information about the fund' },
     menu: 'Menu',
+    skip: 'Skip to content',
+    external: 'opens on another site',
     forms: 'Forms',
     mainNav: 'Main navigation',
     language: 'Language',
@@ -47,6 +51,8 @@ export const ui = {
     siteName: 'TTER',
     nav: { home: 'Hem', apply: 'Sök bidrag', payout: 'Att lyfta bidrag', grants: 'Beviljade bidrag', about: 'Information om fonden' },
     menu: 'Meny',
+    skip: 'Hoppa till innehållet',
+    external: 'öppnas på en annan webbplats',
     forms: 'Blanketter',
     mainNav: 'Huvudmeny',
     language: 'Språk',
@@ -84,6 +90,9 @@ export const pageForms: Partial<Record<PageKey, FormKey[]>> = {
   apply: ['continuous', 'round'],
   payout: ['payout'],
 };
+
+// How each language is announced by a screen reader in the language switcher (the visible text stays FI / EN / SV).
+export const languageNames: Record<Lang, string> = { fi: 'FI – suomeksi', en: 'EN – in English', sv: 'SV – på svenska' };
 
 export const email = 'tter@ayy.fi';
 

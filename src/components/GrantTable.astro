@@ -1,14 +1,15 @@
 ---
 import { ui, type Lang } from '../i18n';
 interface Grant { applicant: string; purpose: string; amount: string }
-interface Props { lang: Lang; grants: Grant[] }
-const { lang, grants } = Astro.props;
+interface Props { lang: Lang; grants: Grant[]; label: string }
+const { lang, grants, label } = Astro.props;
 const t = ui[lang].table;
 ---
 <div class="tt-tablewrap">
-  <table class="tt-table">
+  <table class="tt-table" aria-label={label}>
     <thead><tr><th scope="col">{t.applicant}</th><th scope="col">{t.purpose}</th><th scope="col">{t.amount}</th></tr></thead>
-    <tbody>
+    <!-- Applicants and projects are published as submitted, mostly in Finnish: say so on the other-language pages. -->
+    <tbody lang={lang === 'fi' ? undefined : 'fi'}>
       {grants.map((g) => <tr><td>{g.applicant}</td><td>{g.purpose}</td><td>{g.amount}</td></tr>)}
     </tbody>
   </table>

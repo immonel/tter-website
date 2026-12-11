@@ -10,6 +10,11 @@
 .tt a:hover { text-decoration-style: wavy; }
 .tt :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: var(--radius-sm); }
 .tt img, .tt svg { display: block; max-width: 100%; }
+/* Read by screen readers, not shown. */
+.tt-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Skip link: the first stop for keyboard users; appears only when focused. */
+.tt .tt-skip { position: fixed; left: var(--space-4); top: var(--space-3); z-index: 40; padding: var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: var(--ink); color: var(--orange); font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+.tt .tt-skip:focus { transform: none; outline: 3px solid var(--ink); outline-offset: 3px; }
 .tt-wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: var(--space-6); }
 .tt { --tt-rule: var(--orange-shade); }
 .tt-section { padding-block: var(--space-16); }
@@ -115,6 +120,7 @@
 .tt-acc summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); cursor: pointer; list-style: none; font: 600 20px/1.3 var(--font-display); font-variation-settings: "SOFT" 100; }
 /* the first row sits flush with the top of its container */
 .tt-sheet > .tt-acc:first-child summary { padding-top: 0; }
+.tt-acc__title { margin: 0; font: inherit; }
 .tt-acc summary::-webkit-details-marker { display: none; }
 .tt-acc summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--molasses); color: var(--on-molasses); font: 700 20px/1 var(--font-sans); }
 .tt-acc[open] summary::after { content: "–"; }
