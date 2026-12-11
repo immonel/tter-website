@@ -21,8 +21,6 @@ The Fund does not adhere to a strictly defined policy in its grant allocation pr
 
 In addition, the Directorate is highly critical of funding excursions and study trips, as such funding be available from either the corporate world or the university. When fundraising for such projects, you should look into opportunities for collective work efforts, sponsor deals and funding from the City of Espoo or Helsinki, for example. If your project includes students from the Aalto School of Business, you may also apply grants from [KY foundation](https://ky.fi/foundation-subsidies/).
 
-You can access the application form [here](#lomakkeet)
-
 ## Continuous application
 
 The Directorate regularly reviews applications submitted through the continuous application process. This means that applicants do not have to wait until a specific date for a decision. Through the continuous application process, grants up to €2,000 can be applied for throughout the year, with the exception of the holiday month of July. These grants are intended for small projects that can be completed on a short timeline, which is why the grant amount is awarded based on an 'all or nothing' principle. Generally, grant decisions are announced within two weeks of submitting the application. For continuous applications, only the online form needs to be filled out, without the requirement of attaching a separate application. Applicants are notified of decisions personally, and the awarded grants are published on the “Awarded grants” site.

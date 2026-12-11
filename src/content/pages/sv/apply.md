@@ -21,8 +21,6 @@ Fonden har inte tagit i bruk en starkt förutbestämd bidragslinje utan styrgrup
 
 Därtill förhåller sig styrgruppen mycket kritiskt till olika exkursioner och studieresor eftersom finansiering av dem borde fås från företagsvärlden eller av universitetet. I kapitalanskaffningen för sådana projekt lönar det sig att utforska möjligheter till tillexempel talkoarbete, sponsoravtal och bidrag från till exempel Esbo stad eller Helsingfors stad.
 
-Ansökningsblanketten hittar du [här](#lomakkeet).
-
 ## Fortlöpande ansökan
 
 I den fortlöpande ansökningen fattar styrgruppen beslut om ansökningarna alltefter, så man behöver inte vänta på bidragsbeslutet fram till något visst datum. I den fortlöpande ansökningen kan man ansöka om bidrag året om på upp till högst 2000,00 € utom under semestermånaden juli. Bidragen är till för små projekt som förverkligas med en snabb tidtabell varför det ansökta bidragsbeloppet beviljas med principen allt eller inget. Bidragsbeslutet fattas huvudsakligen inom två veckor från inlämnandet av ansökan. I den fortlöpande ansökningen används endast en nätblankett till vilken inte behöver bifogas någon separat ansökan. De sökande informeras personligt om beslutet och de beviljade bidragen publiceras även på sidan ”Beviljade bidrag”.

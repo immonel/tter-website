@@ -45,6 +45,8 @@ def main(src):
             body = parts[2].strip(); notice = None
             if key == "apply":   # the opening notice is shown above the form buttons
                 notice, _, body = body.partition("\n\n")
+                # the "you can find the form here" line is dropped: the form buttons are right on the page
+                body = re.sub(r"\n[^\n]*\]\(https?://lomake\.ayy\.fi/tter[^)]*\)\.?\n\n", "\n", body)
             write(lang, key, parts[1].strip(), body, notice)
     _, _, main_node = page(os.path.join(src, "fi-grants.html"))
     out = []

@@ -21,8 +21,6 @@ Rahastolla ei ole käytössä etukäteen tiukasti määriteltyä avustuslinjaa, 
 
 Lisäksi johtokunta suhtautuu erilaisiin ekskursioihin- sekä opintomatkoihin erittäin kriittisesti, koska niihin rahoitus pitäisi löytyä joko yritysmaailmasta tai yliopistolta. Tällaisten projektien varainhankinnassa kannattaa tutkia mahdollisuuksia esimerkiksi talkootöihin, sponsorisopimuksiin ja avustuksiin esimerkiksi Espoon tai Helsingin kaupungilta. Jos projektinne osallistaa erityisesti kauppatieteiden opiskelijoita, niin voitte hakea avustusta myös [KY-säätiöltä](https://www.kyfoundation.fi/).
 
-Hakulomakkeeseen pääset [tästä](#lomakkeet)
-
 ## Avustusaikataulu
 
 ### Hakukierrokset 2026
