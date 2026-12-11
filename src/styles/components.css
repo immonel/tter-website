@@ -113,6 +113,8 @@
 /* ---------- Accordion ---------- */
 .tt-acc { border-bottom: 1px solid var(--tt-rule); }
 .tt-acc summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); cursor: pointer; list-style: none; font: 600 20px/1.3 var(--font-display); font-variation-settings: "SOFT" 100; }
+/* the first row sits flush with the top of its container */
+.tt-sheet > .tt-acc:first-child summary { padding-top: 0; }
 .tt-acc summary::-webkit-details-marker { display: none; }
 .tt-acc summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--molasses); color: var(--on-molasses); font: 700 20px/1 var(--font-sans); }
 .tt-acc[open] summary::after { content: "–"; }
