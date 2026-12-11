@@ -70,6 +70,7 @@ export const forms = {
   },
   payout: {
     url: 'https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7',
+    // This address is also written out in the payout pages' text (src/content/pages/*/payout.md): change both together.
     // The form you fill in after the project: it takes the final report and the payment details.
     // (AYY's forms page calls it "Nostettavan avustuksen tiedot"; named here by what it is for.)
     label: { fi: 'Loppuraportti ja avustuksen nosto', en: 'Final report and grant payout', sv: 'Slutrapport och lyft av bidrag' },

@@ -12,7 +12,7 @@ If the execution methods, expenses, etc. presented in the grant application have
 
 In the future, TTE Fund aims to inspire students by publishing images and report sections from the final reports on the TTE Fund website. Therefore, please ensure that the text and photos in your report are suitable for printing.
 
-The final reports must be submitted via TTE Fund's form system, which is available [here](#lomakkeet).
+The final reports must be submitted via TTE Fund's form system, which is available [here](https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7).
 
 ## Advance payment
 

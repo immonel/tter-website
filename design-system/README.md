@@ -44,7 +44,7 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 - Rules belong to rows: a hairline between rows, a 2px `ink` rule above a list or table.
 - Controls are pills (`radius-pill`). There are no shadows anywhere. A hovered button darkens — filled ones to `molasses-deep`, outlined ones to `orange-shade` — and does not move.
 - The footer has no container: it sits on the orange ground, `space-24` below the last sheet, its text aligned with the text inside the sheets, closed by a 2px `ink` rule.
-- The fund's forms are outside this site. Every page that concerns a form shows it as a button that goes straight to that one form (FormLinks), at the top and again at the end of the text; a sentence that mentions a form links to those buttons. Never link to a general forms page. The home page is the exception for applying: it links to the apply page, not to the application forms, so applicants read the instructions first.
+- The fund's forms are outside this site. Every page that concerns a form shows it as a button that goes straight to that one form (FormLinks), at the top and again at the end of the text; a sentence that mentions a form links straight to that form. Never link to a general forms page. The home page is the exception for applying: it links to the apply page, not to the application forms, so applicants read the instructions first.
 
 ## Accessibility
 

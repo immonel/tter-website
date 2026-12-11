@@ -12,7 +12,7 @@ Jos projektissa on poikettu avustusanomuksessa esitetyistä toteutustavoista, ku
 
 TTER pyrkii tulevaisuudessa inspiroimaan opiskelijoita julkaisemalla loppuraporttien kuvia ja raporttiosuuksia TTER:n sivuilla. Pitäkää mielessä siis, että raportin tekstit ja valokuvat tulee olla julkaisukelpoisia.
 
-Loppuraportit tulee palauttaa TTER:n lomakejärjestelmän kautta, joka löytyy [tästä](#lomakkeet).
+Loppuraportit tulee palauttaa TTER:n lomakejärjestelmän kautta, joka löytyy [tästä](https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7).
 
 ## Ennakkomaksu
 

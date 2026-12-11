@@ -14,6 +14,8 @@ HOME_TITLE = {"fi": "Teekkaritoiminnan edistämisrahasto"}
 def tidy(md):
     md = re.sub(r"tter\((?:ät|at)\)ayy\.fi", "tter@ayy.fi", md)
     md = md.replace(", pdf, attachment]", " (pdf)]")
+    # the old report-form address now lands on a general forms page: point straight at the form itself
+    md = re.sub(r"\(https?://lomake\.ayy\.fi/tter/raporttien-palautus/?\)", "(https://opnform.com/forms/nostettavan-avustuksen-tiedot-9ztzc7)", md)
     md = re.sub(r"\(https?://lomake\.ayy\.fi/tter[^)]*\)", "(#lomakkeet)", md)   # the forms are buttons on the page itself
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
