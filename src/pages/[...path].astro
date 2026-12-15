@@ -6,11 +6,11 @@ import GrantTable from '../components/GrantTable.astro';
 import FormLinks from '../components/FormLinks.astro';
 import jar from '../assets/honey-jar.svg?raw';
 import meetings from '../data/grants.json';
-import { languages, pageKeys, slugs, ui, href, defaultLang, pageForms, type Lang, type PageKey } from '../i18n';
+import { languages, pageKeys, hiddenPages, slugs, ui, href, defaultLang, pageForms, type Lang, type PageKey } from '../i18n';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) =>
-    pageKeys.map((key) => {
+    pageKeys.filter((key) => !hiddenPages.includes(key)).map((key) => {
       const parts = [lang === defaultLang ? '' : lang, slugs[key][lang]].filter(Boolean);
       return { params: { path: parts.join('/') || undefined }, props: { lang, key } };
     }),

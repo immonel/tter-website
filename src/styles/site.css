@@ -80,4 +80,8 @@ body.tt { min-height: 100vh; }
 @media (max-width: 520px) {
   .tt-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "jar" "title" "copy"; }
   .tt .tt-hero__jar { max-width: 200px; justify-self: center; }
+  /* Nothing may make a narrow screen scroll sideways (WCAG 1.4.10, checked at 320px by scripts/a11y.mjs):
+     a long button label wraps onto a second line, and a heading word longer than the line breaks. */
+  .tt-btn, .tt a.tt-btn { white-space: normal; height: auto; min-height: 52px; max-width: 100%; padding-block: var(--space-3); line-height: 1.25; text-align: left; }
+  .tt h1, .tt h2, .tt h3 { overflow-wrap: break-word; hyphens: auto; }
 }

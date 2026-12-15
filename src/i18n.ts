@@ -4,8 +4,13 @@ export const languages = ['fi', 'en', 'sv'] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'fi';
 
-export const pageKeys = ['home', 'apply', 'payout', 'grants', 'about'] as const;
+// Every page of the site. The accessibility statement is linked from the footer only; the rest form the menu.
+export const pageKeys = ['home', 'apply', 'payout', 'grants', 'about', 'accessibility'] as const;
 export type PageKey = (typeof pageKeys)[number];
+// Pages that exist as content but are not published yet: no address is built for them and nothing links to them.
+// Remove a page from this list to publish it.
+export const hiddenPages: readonly PageKey[] = ['accessibility'];
+export const navKeys = ['home', 'apply', 'payout', 'grants', 'about'] as const satisfies readonly PageKey[];
 
 // Address of each page in each language. Finnish lives at the root, English under /en/, Swedish under /sv/.
 export const slugs: Record<PageKey, Record<Lang, string>> = {
@@ -14,12 +19,13 @@ export const slugs: Record<PageKey, Record<Lang, string>> = {
   payout: { fi: 'avustuksen-nostaminen', en: 'receiving-the-grant', sv: 'att-lyfta-bidrag' },
   grants: { fi: 'myonnetyt-avustukset', en: 'awarded-grants', sv: 'beviljade-bidrag' },
   about: { fi: 'tietoa-rahastosta', en: 'information-about-the-fund', sv: 'information-om-fonden' },
+  accessibility: { fi: 'saavutettavuusseloste', en: 'accessibility-statement', sv: 'tillganglighetsutlatande' },
 };
 
 export const ui = {
   fi: {
     siteName: 'TTER',
-    nav: { home: 'Etusivu', apply: 'Hae avustusta', payout: 'Avustuksen nostaminen', grants: 'Myönnetyt avustukset', about: 'Tietoa rahastosta' },
+    nav: { home: 'Etusivu', apply: 'Hae avustusta', payout: 'Avustuksen nostaminen', grants: 'Myönnetyt avustukset', about: 'Tietoa rahastosta', accessibility: 'Saavutettavuusseloste' },
     menu: 'Valikko',
     skip: 'Siirry sisältöön',
     external: 'avautuu toisella sivustolla',
@@ -34,7 +40,7 @@ export const ui = {
   },
   en: {
     siteName: 'TTE Fund',
-    nav: { home: 'Home', apply: 'Apply for a grant', payout: 'Receiving the grant', grants: 'Awarded grants', about: 'Information about the fund' },
+    nav: { home: 'Home', apply: 'Apply for a grant', payout: 'Receiving the grant', grants: 'Awarded grants', about: 'Information about the fund', accessibility: 'Accessibility statement' },
     menu: 'Menu',
     skip: 'Skip to content',
     external: 'opens on another site',
@@ -49,7 +55,7 @@ export const ui = {
   },
   sv: {
     siteName: 'TTER',
-    nav: { home: 'Hem', apply: 'Sök bidrag', payout: 'Att lyfta bidrag', grants: 'Beviljade bidrag', about: 'Information om fonden' },
+    nav: { home: 'Hem', apply: 'Sök bidrag', payout: 'Att lyfta bidrag', grants: 'Beviljade bidrag', about: 'Information om fonden', accessibility: 'Tillgänglighetsutlåtande' },
     menu: 'Meny',
     skip: 'Hoppa till innehållet',
     external: 'öppnas på en annan webbplats',

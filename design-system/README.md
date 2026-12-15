@@ -65,6 +65,7 @@ TTER (Teekkaritoiminnan edistämisrahasto, TTE-rahasto) is a fund within Aalto U
 - State is never colour alone: the current nav item is underlined, links are underlined.
 - Keyboard focus is a solid 3px `ink` ring, 3px off the control, on every ground.
 - Buttons are 52px tall; the phone menu icon has a 44px target; no target is under 28px.
+- Nothing scrolls sideways down to a 320px wide screen: on phones a long button label wraps onto a second line (the button grows taller) and a heading word longer than the line breaks.
 - In-page jumps stop below the sticky nav row, never underneath it.
 - Every page starts with a skip link to the content; it is hidden until focused.
 - Nothing that takes keyboard focus may end up hidden under the sticky nav row.
